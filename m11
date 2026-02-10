@@ -1,0 +1,87 @@
+import React, { useState } from "react";
+import { motion } from "framer-motion";
+import { Card, CardContent } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+
+export default function ValentinesApp() {
+  const [accepted, setAccepted] = useState(false);
+  const [yesSize, setYesSize] = useState(1);
+  const [noPosition, setNoPosition] = useState({ x: 0, y: 0 });
+
+  const handleNo = () => {
+    // Hace crecer el botón "Sí"
+    setYesSize((prev) => prev + 0.2);
+
+    // Hace escapar el botón "No"
+    const randomX = Math.floor(Math.random() * 200 - 100);
+    const randomY = Math.floor(Math.random() * 200 - 100);
+
+    setNoPosition({ x: randomX, y: randomY });
+  };
+
+  if (accepted) {
+    return (
+      <div className="h-screen flex items-center justify-center bg-pink-100">
+        <motion.div
+          initial={{ scale: 0 }}
+          animate={{ scale: 1 }}
+          transition={{ duration: 0.6 }}
+        >
+          <Card className="p-10 rounded-2xl shadow-xl bg-white text-center">
+            <CardContent>
+              <h1 className="text-3xl font-bold text-pink-500 mb-4">
+                💖 ¡Felicidades! 💖
+              </h1>
+              <p className="text-lg">
+                Nos vemos en 8 norte con 3 poniente a las 16:00 pm el 14 de febrero 💕
+                <br />
+                <br />
+                Te amo ❤️
+              </p>
+            </CardContent>
+          </Card>
+        </motion.div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="h-screen flex items-center justify-center bg-gradient-to-br from-pink-200 to-rose-300">
+      <Card className="p-10 rounded-2xl shadow-xl bg-white text-center relative overflow-hidden">
+        <CardContent>
+          <h1 className="text-2xl font-bold text-pink-600 mb-6">
+            ¿Quieres ser mi San Valentín? ❤️
+          </h1>
+
+          <div className="flex gap-6 justify-center items-center relative h-24">
+            <motion.div
+              animate={{ scale: yesSize }}
+              transition={{ type: "spring", stiffness: 200 }}
+            >
+              <Button
+                className="text-lg px-6 py-3"
+                onClick={() => setAccepted(true)}
+              >
+                Sí 💘
+              </Button>
+            </motion.div>
+
+            <motion.div
+              animate={{ x: noPosition.x, y: noPosition.y }}
+              transition={{ type: "spring", stiffness: 300 }}
+              onMouseEnter={handleNo}
+            >
+              <Button
+                variant="destructive"
+                className="text-lg px-6 py-3"
+                onClick={handleNo}
+              >
+                No 😢
+              </Button>
+            </motion.div>
+          </div>
+        </CardContent>
+      </Card>
+    </div>
+  );
+}
